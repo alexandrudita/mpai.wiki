@@ -3,3 +3,5 @@ Toate detaliile legate de proiect sau examen sunt specificate in sectiunea cursu
 
 📧 alexandru.dita@csie.ase.ro
 ----
+### 📚 Suport teoretic:
+* [Seminar 1 - Principii de dezvoltare software](https://github.com/alexandrudita/mpai/wiki/Seminar-1-%E2%80%90-Principii-de-dezvoltare-software)
