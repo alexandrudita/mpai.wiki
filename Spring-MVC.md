@@ -49,5 +49,62 @@ Spring MVC (Model-View-Controller) is a module of the Spring Framework designed 
 * **Role:** Handles exceptions that occur during request processing.
 * **Responsibilities:**	Maps exceptions to specific error views or JSON responses.
 
+#### 🍃 Thymeleaf
+
+Thymeleaf is a modern server-side Java template engine used for web and standalone applications. It is designed to process and create HTML, XML, and text, while integrating seamlessly with Spring applications.
+
+**Why Use Thymeleaf with Spring?**
+* Seamless Integration: Works well with Spring MVC and Spring Boot.
+* Natural Templating: Allows templates to be directly opened and viewed in a browser.
+* Powerful Features: Supports iteration, conditionals, and dynamic attributes.
+* Internationalization: Built-in support for i18n.
+* Extensibility: Allows custom dialects for specialized needs.
+
+##### 📑 Setting Up Thymeleaf in Spring Boot
+
+1. Add the dependency in `pom.xml`:
+
+```		
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+```
+
+2. Spring Boot auto-configures Thymeleaf by default, so no additional setup is needed.
+Basic Syntax
+* Expressions:
+  * `${}`: Access variables (e.g., `${name}`)
+  * `#{}`: Message expressions for i18n
+  * `*{}`: Selection expressions for forms
+* Iteration:
+```
+<tr th:each="item : ${items}">
+    <td th:text="${item.name}">Item Name</td>
+</tr>
+```
+* Conditionals:
+```
+<span th:if="${isAdmin}">Admin Access</span>
+<span th:unless="${isAdmin}">Guest Access</span>
+```
+Common Use Case: Passing Data to Thymeleaf
+* In the Spring Controller:
+```
+@Controller
+public class HomeController {
+    @GetMapping("/")
+    public String home(Model model) {
+        model.addAttribute("message", "Welcome to Thymeleaf!");
+        return "home";
+    }
+}
+```
+* In the `home.html` template:
+`<h1 th:text="${message}">Default Message</h1>`
+
+You can create custom dialects or use third-party extensions for advanced features like templating layouts or processing additional file types.
+Thymeleaf is a versatile and intuitive template engine that makes it easy to develop dynamic web applications in Spring. With its simplicity and power, it’s a great choice for rendering views in a clean and maintainable manner.
+
 
 
