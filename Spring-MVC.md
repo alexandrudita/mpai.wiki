@@ -1,4 +1,4 @@
-#### 🌎 General info
+### ⁉️ General info
 Spring MVC (Model-View-Controller) is a module of the Spring Framework designed to build robust, scalable, and maintainable web applications. It follows the Model-View-Controller design pattern to separate application concerns and streamline the development process.
 
 ##### 🖼️ Spring MVC components
@@ -49,7 +49,75 @@ Spring MVC (Model-View-Controller) is a module of the Spring Framework designed 
 * **Role:** Handles exceptions that occur during request processing.
 * **Responsibilities:**	Maps exceptions to specific error views or JSON responses.
 
-#### 🍃 Thymeleaf
+### 🌐 HTTP protocol
+
+HyperText Transfer Protocol (HTTP) is an application-layer protocol used for transmitting hypermedia documents, such as HTML. It forms the foundation of data communication on the World Wide Web, allowing clients (e.g., browsers) to communicate with servers
+ 
+**Key Features**
+* Request-Response Model: HTTP operates based on a request from a client and a response from a server.
+* Stateless: Each request is independent; the server does not retain information about past requests unless explicitly managed (e.g., using cookies).
+* Human-Readable: HTTP messages are easy to understand and debug.
+* Supports Extensions: Protocol extensions, like HTTPS (secured HTTP), enhance its capabilities.
+
+**HTTP Request**
+
+A client sends a request to a server, consisting of:
+* Request Line: Specifies the HTTP method, target URL, and protocol version (e.g., GET /index.html HTTP/1.1).
+* Headers: Provide metadata about the request (e.g., User-Agent, Content-Type).
+* Body (optional): Contains data for methods like POST or PUT.
+```
+GET /example HTTP/1.1
+Host: www.example.com
+User-Agent: Mozilla/5.0
+```
+**HTTP Response**
+
+The server responds to the client with:
+* Status Line: Contains the protocol version, status code, and a reason phrase (e.g., HTTP/1.1 200 OK).
+* Headers: Metadata about the response (e.g., Content-Type, Content-Length).
+* Body (optional): The requested resource or data.
+```
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 123
+<html>
+<body>Hello, World!</body>
+</html>
+```
+**HTTP Methods**
+
+Commonly used methods:
+* GET: Retrieve data from the server.
+* POST: Send data to the server for processing.
+* PUT: Update or create a resource.
+* DELETE: Remove a resource.
+* HEAD: Fetch headers only, without the body.
+* OPTIONS: Query the server for supported methods.
+
+**HTTP Status Codes**
+
+Servers indicate the result of a request with status codes:
+* 1xx (Informational): Request received (e.g., 100 Continue).
+* 2xx (Success): Request succeeded (e.g., 200 OK).
+* 3xx (Redirection): Further action needed (e.g., 301 Moved permanently).
+* 4xx (Client Error): Client-side issue (e.g., 404 Not Found).
+* 5xx (Server Error): Server-side issue (e.g., 500 Internal Server Error).
+
+**Versions of HTTP:**
+* HTTP/1.0: Early version, supports only basic features.
+* HTTP/1.1: Adds persistent connections, pipelining, and better caching.
+* HTTP/2: Improves speed and efficiency with multiplexing and compression.
+* HTTP/3: Uses QUIC, a protocol built on UDP, for faster and more secure communication.
+
+**Securing HTTP: HTTPS**
+
+HTTPS is an extension of HTTP that uses SSL/TLS to encrypt data between the client and server, ensuring privacy and data integrity.
+
+**Why is HTTP Important?**
+
+HTTP is the backbone of the web, enabling communication between millions of clients and servers worldwide. It is simple, extensible, and crucial for modern internet applications.
+
+### 🍃 Thymeleaf
 
 Thymeleaf is a modern server-side Java template engine used for web and standalone applications. It is designed to process and create HTML, XML, and text, while integrating seamlessly with Spring applications.
 
@@ -60,7 +128,7 @@ Thymeleaf is a modern server-side Java template engine used for web and standalo
 * Internationalization: Built-in support for i18n.
 * Extensibility: Allows custom dialects for specialized needs.
 
-##### 📑 Setting Up Thymeleaf in Spring Boot
+#### 📑 Setting Up Thymeleaf in Spring Boot
 
 1. Add the dependency in `pom.xml`:
 
@@ -106,7 +174,7 @@ public class HomeController {
 You can create custom dialects or use third-party extensions for advanced features like templating layouts or processing additional file types.
 Thymeleaf is a versatile and intuitive template engine that makes it easy to develop dynamic web applications in Spring. With its simplicity and power, it’s a great choice for rendering views in a clean and maintainable manner.
 
-#### 🛠️ Spring Data
+### 🛠️ Spring Data
 
 Spring Data is a project within the Spring Framework ecosystem that simplifies data access and management. It abstracts data persistence complexities and provides a unified programming model for interacting with different data stores (relational and non-relational).
 
@@ -193,7 +261,7 @@ public class Student {
 * Ease of Integration - works seamlessly with Spring Boot for rapid application development.
 * Scalable and Extensible - handles both small and large-scale applications efficiently.
 
-##### 🔥 Example Use Case: College Management System
+#### 🔥 Example Use Case: College Management System
 
 A system to manage students, courses, and enrollments in a college. Having the following entities:
 * Student: ID, name, age, email.
