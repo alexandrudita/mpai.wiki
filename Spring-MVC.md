@@ -106,5 +106,129 @@ public class HomeController {
 You can create custom dialects or use third-party extensions for advanced features like templating layouts or processing additional file types.
 Thymeleaf is a versatile and intuitive template engine that makes it easy to develop dynamic web applications in Spring. With its simplicity and power, it’s a great choice for rendering views in a clean and maintainable manner.
 
+#### 🛠️ Spring Data
+
+Spring Data is a project within the Spring Framework ecosystem that simplifies data access and management. It abstracts data persistence complexities and provides a unified programming model for interacting with different data stores (relational and non-relational).
+
+**Key Features of Spring Data**
+* Repository Abstraction - provides pre-defined interfaces like JpaRepository, CrudRepository, and PagingAndSortingRepository. Also, eliminates boilerplate code for common data operations (CRUD).
+* Query Derivation - auto-generates queries based on method names, e.g., findByName(String name).
+* Support for Multiple Data Stores - works with both relational databases (via JPA, JDBC) and NoSQL databases like MongoDB, Cassandra, and Redis.
+* Pagination and Sorting - built-in support for paginated and sorted queries.
+* Custom Queries - enables writing custom queries using JPQL, SQL, or query-by-example.
+* Auditing - tracks creation and modification timestamps automatically.
+* Integration with Spring Ecosystem - seamlessly integrates with Spring Boot for auto-configuration.
+Repositories
+* CrudRepository: Basic CRUD operations.
+* JpaRepository: Extended repository for JPA with additional methods.
+* PagingAndSortingRepository: Adds support for pagination and sorting.
+```
+public interface StudentRepository extends JpaRepository<Student, Long> {
+    List<Student> findByLastName(String lastName);
+    List<Student> findByAgeGreaterThan(int age);
+}
+```
+
+Query Methods
+* Derived Queries: Based on method names (findByName, countByAge).
+* @Query Annotation: For custom JPQL or SQL queries.
+* Query-by-Example: Dynamically constructs queries from object examples.
+
+```
+@Query("SELECT s FROM Student s WHERE s.age > :age")
+List<Student> findStudentsOlderThan(@Param("age") int age);
+```
+
+**Integration with Spring Boot**
+
+Spring Data integrates seamlessly with Spring Boot to simplify application setup.
+Steps to Configure Spring Data JPA with Spring Boot
+1. Dependencies: Add Spring Data JPA and database driver dependencies in pom.xml.
+2. Database Configuration: Define database settings in application.properties.
+
+```
+spring.datasource.url=jdbc:mysql://localhost:3306/college
+spring.datasource.username=root
+spring.datasource.password=pass
+spring.jpa.hibernate.ddl-auto=update
+```
+3. Entity Class: Define entity classes annotated with @Entity.
+```
+@Entity
+public class Student {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String firstName;
+    private String lastName;
+    private int age;
+}
+```
+4. Repository: Extend repository interfaces like JpaRepository.
+5.Service and Controller: Implement business logic and expose endpoints.
+Pagination and Sorting
+Spring Data provides APIs for pagination and sorting.
+Page<Student> students = studentRepository.findAll(PageRequest.of(0, 10, Sort.by("lastName")));
+NoSQL Support
+Spring Data supports NoSQL databases such as MongoDB, Redis, and Cassandra:
+1.	Add MongoDB dependency:
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-mongodb</artifactId>
+</dependency>
+2.	Use @Document instead of @Entity.
+@Document
+public class Student {
+    @Id
+    private String id;
+    private String name;
+    private int age;
+}
+3.	Repository code remains similar.
+
+**Benefits of Spring Data**
+* Reduced Boilerplate Code - automatically implements repository methods.
+* Consistent APIs - unified programming model for multiple databases.
+* Flexible Query Mechanisms - supports derived queries, custom queries, and query-by-example.
+* Ease of Integration - works seamlessly with Spring Boot for rapid application development.
+* Scalable and Extensible - handles both small and large-scale applications efficiently.
+
+##### 🔥 Example Use Case: College Management System
+
+A system to manage students, courses, and enrollments in a college. Having the following entities:
+* Student: ID, name, age, email.
+* Course: ID, name, description, credits.
+* Enrollment: ID, student ID, course ID, grade.
+
+Repository Examples
+```
+public interface CourseRepository extends JpaRepository<Course, Long> {
+    List<Course> findByCredits(int credits);
+}
+```
+Controller Example
+```
+@Controller
+@RequestMapping("/students")
+public class StudentController {
+    @Autowired
+    private StudentRepository studentRepository;
+    @GetMapping
+    public String getAllStudents(Model model) {
+        List<Student> students = studentRepository.findAll();
+        model.addAttribute("students", students);
+       
+        return "students";
+    }
+ 
+   @PostMapping
+    public String addStudent(@ModelAttributes Student student) {
+        studentRepository.save(student);
+        return "redirect:/"
+    }
+}
+```
+Spring Data simplifies data persistence by providing a powerful abstraction for accessing databases. With features like repository support, query derivation, and seamless integration with Spring Boot, it accelerates development for both relational and NoSQL applications, making it an essential tool for building modern data-driven systems.
+
 
 
