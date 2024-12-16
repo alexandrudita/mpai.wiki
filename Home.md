@@ -6,7 +6,25 @@ Toate detaliile legate de proiect sau examen sunt specificate in sectiunea cursu
 ### 📚 Suport teoretic:
 * [Seminar 1 - Principii de dezvoltare software](https://github.com/alexandrudita/mpai/wiki/Seminar-1-%E2%80%90-Principii-de-dezvoltare-software)
 * [Seminar 2 ‐ Principii de design orientat obiect: SOLID](https://github.com/alexandrudita/mpai/wiki/Seminar-2-%E2%80%90-Principii-de-design-orientat-obiect:-SOLID)
------
+
+#### ⚒️ Spring Data JPA Configuration - h2 database
+```
+spring:
+  datasource:
+    url: jdbc:h2:mem:mpaidb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+```
+
+----
 ### ⚒️ Exercitii: 
 * [Exercitiul 1 - YAGNI](https://github.com/alexandrudita/mpai/wiki/Exercitiul-1-%E2%80%90-YAGNI)
 * [Exercitiul 2 - KISS](https://github.com/alexandrudita/mpai/wiki/Exercitiul-2-%E2%80%90-KISS)
