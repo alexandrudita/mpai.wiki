@@ -24,6 +24,19 @@ spring:
       path: /h2-console
 ```
 
+#### 🔨 Predefined records
+```
+    private void init() {
+        List<Course> courses = List.of(
+                new Course("MPAI - Spring MVC", "Mr T", "totul despre modelul MVC implementat cu framekwork-ul Spring",
+                        List.of(new Student("Popescu Ion", 23))),
+                new Course("Java fundamentals", "Mr T", "hai sa invatam Java", List.of(new Student("Ionescu Maria", 22),
+                        new Student("Voicu Daniel", 22)))
+        );
+        courseRepository.saveAll(courses);
+    }
+```
+
 ----
 ### ⚒️ Exercitii: 
 * [Exercitiul 1 - YAGNI](https://github.com/alexandrudita/mpai/wiki/Exercitiul-1-%E2%80%90-YAGNI)
