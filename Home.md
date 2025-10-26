@@ -11,5 +11,5 @@ Toate detaliile legate de proiect sau examen sunt specificate in sectiunea cursu
 * [Exercitiul 1 - YAGNI](https://github.com/alexandrudita/mpai/wiki/Exercitiul-1-%E2%80%90-YAGNI)
 * [Exercitiul 2 - KISS](https://github.com/alexandrudita/mpai/wiki/Exercitiul-2-%E2%80%90-KISS)
 * [Exercitiul 3 - DRY](https://github.com/alexandrudita/mpai/wiki/Exercitiul-3-%E2%80%90-DRY)
-* [Exercitiul 4 - SOLID](https://drive.google.com/file/d/1Kk5mh9YNVN2IohAT-kHXPW9TYSLKuWQ7/view?usp=sharing)
+* [Exercitiul 4 - SOLID](https://drive.google.com/file/d/1YddWCH14vicyH3ckF5cgIZAhJCUsAiRL/view?usp=sharing)
 ----
