@@ -1,3 +1,4 @@
+<!-- hidden note: internal usage only -->
 ### ⁉️ General info
 Spring MVC (Model-View-Controller) is a module of the Spring Framework designed to build robust, scalable, and maintainable web applications. It follows the Model-View-Controller design pattern to separate application concerns and streamline the development process.
 
