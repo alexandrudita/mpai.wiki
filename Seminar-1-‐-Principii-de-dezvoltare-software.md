@@ -66,7 +66,7 @@ public static void dryCreditBank(Person person) {
 
 ```
 
-#### 2️⃣ KEEP IT SIMPLE AND STUPID (KISS)
+#### 2️⃣ KEEP IT SIMPLE, STUPID (KISS)
 
 Un principiu de design care subliniază importanța simplității în dezvoltarea software-ului și a altor sisteme. Esența acestui principiu este că majoritatea sistemelor funcționează cel mai bine dacă sunt păstrate simple, fără complexitate inutilă. Astfel, soluțiile simple sunt de preferat celor complicate.
 
