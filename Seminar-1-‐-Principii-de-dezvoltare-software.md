@@ -1,5 +1,5 @@
 #### 1️⃣ DON'T REPEAT YOURSELF (DRY)
-Conform acestui principiu, ar trebui sa se evite repetarea liniilor de cod in mai multe de doua metode. 
+Conform acestui principiu, ar trebui sa se evite repetarea liniilor de cod in mai mult de doua metode. 
 
 ##### 👎 Cod care incalca principiul
 ```
