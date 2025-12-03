@@ -6,6 +6,7 @@ Toate detaliile legate de proiect sau examen sunt specificate in sectiunea cursu
 ### 📚 Suport teoretic:
 * [Seminar 1 - Principii de dezvoltare software](https://github.com/alexandrudita/mpai/wiki/Seminar-1-%E2%80%90-Principii-de-dezvoltare-software)
 * [Seminar 2 ‐ Principii de design orientat obiect: SOLID](https://github.com/alexandrudita/mpai/wiki/Seminar-2-%E2%80%90-Principii-de-design-orientat-obiect:-SOLID)
+* [Seminar 6-11 - Spring MVC](https://github.com/alexandrudita/mpai/wiki/Spring-MVC)
 ----
 ### ⚒️ Exercitii: 
 * [Exercitiul 1 - YAGNI](https://github.com/alexandrudita/mpai/wiki/Exercitiul-1-%E2%80%90-YAGNI)
